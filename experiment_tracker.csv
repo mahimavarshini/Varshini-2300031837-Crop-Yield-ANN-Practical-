@@ -1,0 +1,13 @@
+group,run_name,config,val_rmse,dead_relu_frac,time_sec,notes
+Baseline,baseline_32_16_relu,"arch=(32, 16), act=relu, init=he_normal, opt=adam(0.001), scaled=True, bs=64, l2=0.0, drop=0.0",0.8746,0.0,4.55,Reference
+Architecture,arch_8,"arch=(8,), act=relu, init=he_normal, opt=adam(0.001), scaled=True, bs=64, l2=0.0, drop=0.0",0.9493,0.0,4.17,Small network
+Architecture,arch_64_32_16,"arch=(64, 32, 16), act=relu, init=he_normal, opt=adam(0.001), scaled=True, bs=64, l2=0.0, drop=0.0",0.8839,0.0,6.15,Larger network
+Activation_Init,sigmoid_he,"arch=(32, 16), act=sigmoid, init=he_normal, opt=adam(0.001), scaled=True, bs=64, l2=0.0, drop=0.0",0.9221,,4.12,Sigmoid activation
+Activation_Init,relu_zeros,"arch=(32, 16), act=relu, init=zeros, opt=adam(0.001), scaled=True, bs=64, l2=0.0, drop=0.0",2.6908,1.0,5.42,Zero init
+Optimiser_LR,adam_0.1,"arch=(32, 16), act=relu, init=he_normal, opt=adam(0.1), scaled=True, bs=64, l2=0.0, drop=0.0",0.7916,0.0,4.14,High LR Adam
+Optimiser_LR,sgd_0.001,"arch=(32, 16), act=relu, init=he_normal, opt=sgd(0.001), scaled=True, bs=64, l2=0.0, drop=0.0",1.1573,0.0,3.54,Low LR SGD
+Optimiser_LR,sgd_0.1,"arch=(32, 16), act=relu, init=he_normal, opt=sgd(0.1), scaled=True, bs=64, l2=0.0, drop=0.0",0.7904,0.0312,4.6,High LR SGD
+Scaling_Batch,unscaled_bs64,"arch=(32, 16), act=relu, init=he_normal, opt=adam(0.001), scaled=False, bs=64, l2=0.0, drop=0.0",2.0048,0.0625,4.04,Unscaled inputs
+Scaling_Batch,scaled_bs32,"arch=(32, 16), act=relu, init=he_normal, opt=adam(0.001), scaled=True, bs=32, l2=0.0, drop=0.0",0.815,0.0,6.91,Batch size 32
+Regularisation,l2_0.001,"arch=(32, 16), act=relu, init=he_normal, opt=adam(0.001), scaled=True, bs=64, l2=0.001, drop=0.0",0.865,0.0,4.21,L2 regularisation
+Regularisation,dropout_0.2,"arch=(32, 16), act=relu, init=he_normal, opt=adam(0.001), scaled=True, bs=64, l2=0.0, drop=0.2",0.9661,0.0,4.36,Dropout 0.2
